@@ -1,0 +1,34 @@
+# salted.toml: which columns to scrub, and how.
+# Docs: https://github.com/jdqniel/salted
+#
+# Keep the salt out of this file: export SALTED_SALT="$(openssl rand -hex 32)"
+
+# Applied to every table that has a column with this name.
+[columns]
+email = "email"
+phone = "phone"
+phone_number = "phone"
+name = "name"
+full_name = "name"
+first_name = { type = "name", part = "first" }
+last_name = { type = "name", part = "last" }
+address = "redact"
+ip = "ip"
+ip_address = "ip"
+ssn = "redact"
+password = "redact"
+password_hash = "redact"
+api_key = { type = "hash", length = 40 }
+token = { type = "hash", length = 40 }
+access_token = { type = "hash", length = 40 }
+refresh_token = { type = "hash", length = 40 }
+
+# Per-table rules win over [columns]. Use "schema.table" to target one schema.
+#
+# [tables.products]
+# name = "keep"
+#
+# [tables."public.users"]
+# external_id = "uuid"
+# notes = "null"
+# profile = { type = "json", keys = { email = "email", "contact.phone" = "phone", ssn = "redact" } }

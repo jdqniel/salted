@@ -1,0 +1,32 @@
+[package]
+name = "salted"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Streaming, deterministic PII scrubber for Postgres and SQLite SQL dumps"
+license = "MIT"
+repository = "https://github.com/jdqniel/salted"
+readme = "README.md"
+keywords = ["postgres", "sqlite", "pii", "anonymize", "cli"]
+categories = ["command-line-utilities", "database"]
+exclude = [".github/"]
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+getrandom = "0.3"
+hmac = "0.12"
+memchr = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision", "preserve_order"] }
+sha2 = "0.10"
+tempfile = "3"
+toml = "0.9"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
